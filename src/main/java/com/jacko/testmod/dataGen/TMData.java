@@ -10,7 +10,7 @@ public class TMData implements DataGeneratorEntrypoint {
 		Pack pack = fabricDataGenerator.createPack();
 		pack.addProvider(TMLangENProvider::new);
 		pack.addProvider(TMModelProvider::new);
-		pack.addProvider(TMBlockLootTableProvider::new);
+		pack.addProvider(TMBlockLoot::new);
 		pack.addProvider(TMBlockTagsProvider::new);
 		pack.addProvider(TMItemTagsProvider::new);
 		pack.addProvider(TMRecipesProvider::new);

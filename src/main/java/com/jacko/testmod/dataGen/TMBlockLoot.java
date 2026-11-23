@@ -24,8 +24,8 @@ import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
 
-public class TMBlockLootTableProvider extends FabricBlockLootSubProvider {
-    public TMBlockLootTableProvider(FabricPackOutput packOutput, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+public class TMBlockLoot extends FabricBlockLootSubProvider {
+    public TMBlockLoot(FabricPackOutput packOutput, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(packOutput, registriesFuture);
     }
 
