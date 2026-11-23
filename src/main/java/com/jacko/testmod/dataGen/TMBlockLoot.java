@@ -48,6 +48,7 @@ public class TMBlockLoot extends FabricBlockLootSubProvider {
         dropSelf(TMBlocks.ICE_ETHER_DOOR);
         dropSelf(TMBlocks.ICE_ETHER_TRAPDOOR);
 
+        // IceEtherrot
         LootItemCondition.Builder isIceEtherrotMaxAge = MatchBlock.blockMatches(
 			this.blocks, TMBlocks.ICE_ETHERROTS, StatePropertiesPredicate.Builder.properties().hasProperty(IceEtherrotBlock.AGE, 7)
 		);
@@ -67,6 +68,8 @@ public class TMBlockLoot extends FabricBlockLootSubProvider {
 					)
 			)
 		);
+
+        // Strawberry
         LootItemCondition.Builder isStrawberryMaxAge = MatchBlock.blockMatches(
 			this.blocks, TMBlocks.STRAWBERRIES, StatePropertiesPredicate.Builder.properties().hasProperty(StrawberryBlock.AGE, 5)
 		);
