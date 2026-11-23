@@ -1,6 +1,7 @@
 package com.jacko.testmod.dataGen;
 
 import com.jacko.testmod.block.TMBlocks;
+import com.jacko.testmod.block.state.properties.TMBlockStateProperties;
 import com.jacko.testmod.item.TMItems;
 
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
@@ -33,6 +34,7 @@ public class TMModelProvider extends FabricModelProvider {
         generators.createTrapdoor(TMBlocks.ICE_ETHER_TRAPDOOR);
         generators.createCropBlock(TMBlocks.ICE_ETHERROTS, BlockStateProperties.AGE_7, 0, 0, 1, 1, 2, 2, 2, 3);
         generators.createCropBlock(TMBlocks.STRAWBERRIES, BlockStateProperties.AGE_5, 0, 1, 2, 3, 4, 5);
+        generators.createCropBlock(TMBlocks.CORNS, TMBlockStateProperties.AGE_8, 0, 1, 2, 3, 4, 5, 6, 7, 8);
     }
 
     @Override

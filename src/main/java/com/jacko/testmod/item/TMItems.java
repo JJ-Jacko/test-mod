@@ -29,10 +29,6 @@ public class TMItems {
         TMItemIds.CHEESE,
         new Item.Properties().food(TMFoods.CHEESE, TMConsumables.CHEESE)
     );
-    public static final Item CORN = registerItem(
-        TMItemIds.CORN,
-        new Item.Properties().food(TMFoods.CORN)
-    );
     public static final Item POISONOUS_APPLE = registerItem(
         TMItemIds.POISONOUS_APPLE,
         new Item.Properties().food(TMFoods.POISONOUS_APPLE, TMConsumables.POISONOUS_APPLE)
@@ -123,6 +119,18 @@ public class TMItems {
         TMItemIds.STRAWBERRY,
         new Item.Properties()
             .food(TMFoods.STRAWBERRY)
+            .compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)
+    );
+    public static final Item CORN_SEEDS = registerItem(
+        TMBlockItemIds.CORN_CROP,
+        createBlockItemWithCustomItemName(TMBlocks.CORNS),
+        new Item.Properties()
+            .compostable(ContextIntProviders.COMPOSTABLE_LOW)
+    );
+    public static final Item CORN = registerItem(
+        TMItemIds.CORN,
+        new Item.Properties()
+            .food(TMFoods.CORN)
             .compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)
     );
 

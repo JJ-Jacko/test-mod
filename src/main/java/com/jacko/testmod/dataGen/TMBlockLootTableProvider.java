@@ -1,5 +1,6 @@
 package com.jacko.testmod.dataGen;
 
+import com.jacko.testmod.block.CornBlock;
 import com.jacko.testmod.block.IceEtherrotBlock;
 import com.jacko.testmod.block.StrawberryBlock;
 import com.jacko.testmod.block.TMBlocks;
@@ -73,6 +74,27 @@ public class TMBlockLootTableProvider extends FabricBlockLootSubProvider {
 			TMBlocks.STRAWBERRIES,
 			this.createCropDrops(TMBlocks.STRAWBERRIES, TMItems.STRAWBERRY, TMItems.STRAWBERRY_SEEDS, isStrawberryMaxAge)
 		);
+
+        // Corn
+        LootItemCondition.Builder isCornMaxAge = MatchBlock.blockMatches(
+            this.blocks, TMBlocks.CORNS, StatePropertiesPredicate.Builder.properties().hasProperty(CornBlock.AGE, CornBlock.MAX_AGE)
+        );
+        add(
+            TMBlocks.CORNS,
+            this.applyExplosionDecay(
+                TMBlocks.CORNS,
+                LootTable.lootTable()
+                    .withPool(
+                        LootPool.lootPool()
+                            .add(LootItem.lootTableItem(TMItems.CORN_SEEDS))
+                    )
+                    .withPool(
+                        LootPool.lootPool()
+                            .when(isCornMaxAge)
+                            .add(LootItem.lootTableItem(TMItems.CORN).apply(ApplyBonusCount.addBonusBinomialDistributionCount(this.enchantments.getOrThrow(Enchantments.FORTUNE), 0.5714286F, 3)))
+                    )
+            )
+        );
     }
 
     @Override

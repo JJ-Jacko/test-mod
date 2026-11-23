@@ -119,6 +119,17 @@ public class TMBlocks {
 			.sound(SoundType.CROP)
 			.pushReaction(PushReaction.POPPED)
     );
+    public static final Block CORNS = register(
+        TMBlockItemIds.CORN_CROP,
+        CornBlock::new,
+        BlockBehaviour.Properties.of()
+            .mapColor(state -> state.getValue(CornBlock.AGE) >= 4 ? MapColor.COLOR_YELLOW : MapColor.PLANT)
+            .noCollision()
+            .randomTicks()
+            .instabreak()
+            .sound(SoundType.CROP)
+            .pushReaction(PushReaction.POPPED)
+    );
     
     private static Block register(
             final ResourceKey<Block> id,
