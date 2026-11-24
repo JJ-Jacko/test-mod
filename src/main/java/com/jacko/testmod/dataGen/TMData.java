@@ -1,8 +1,12 @@
 package com.jacko.testmod.dataGen;
 
+import com.jacko.testmod.TMVillagerTrades;
+
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator.Pack;
+import net.minecraft.core.RegistrySetBuilder;
+import net.minecraft.core.registries.Registries;
 
 public class TMData implements DataGeneratorEntrypoint {
 	@Override
@@ -12,7 +16,14 @@ public class TMData implements DataGeneratorEntrypoint {
 		pack.addProvider(TMModelProvider::new);
 		pack.addProvider(TMBlockLoot::new);
 		pack.addProvider(TMBlockTagsProvider::new);
+		pack.addProvider(TMVillagerTradesTagsProvider::new);
 		pack.addProvider(TMItemTagsProvider::new);
 		pack.addProvider(TMRecipesProvider::new);
+		pack.addProvider(TMVillagerTradesProvider::new);
+	}
+
+	@Override
+	public void buildRegistry(RegistrySetBuilder registryBuilder) {
+		registryBuilder.add(Registries.VILLAGER_TRADE, TMVillagerTrades::bootstrap);
 	}
 }
