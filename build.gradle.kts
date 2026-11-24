@@ -77,7 +77,11 @@ tasks.register<Javadoc>("javadoc-mc") {
 		}.singleFile
 	}
 
-	source(minecraftSourcesJar.map { zipTree(it) })
+	source(minecraftSourcesJar.map { jar ->
+		zipTree(jar).matching {
+			include("**/*.java")
+		}
+	})
 	classpath = files(
 		tasks.compileJava.get().classpath,
 		configurations.detachedConfiguration(
