@@ -33,6 +33,8 @@ public class TMBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
             .add(TMBlockItemIds.ICE_ETHER_WALL)
             .add(TMBlockItemIds.ICE_ETHER_DOOR)
             .add(TMBlockItemIds.ICE_ETHER_TRAPDOOR);
+        builder(BlockTags.MINEABLE_WITH_HOE)
+            .add(TMBlockItemIds.SUGAR_CANE_BLOCK);
             
         builder(BlockTags.NEEDS_DIAMOND_TOOL)
             .add(TMBlockItemIds.ICE_ETHER_ORE)

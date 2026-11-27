@@ -47,6 +47,7 @@ public class TMBlockLoot extends FabricBlockLootSubProvider {
         dropSelf(TMBlocks.ICE_ETHER_WALL);
         dropSelf(TMBlocks.ICE_ETHER_DOOR);
         dropSelf(TMBlocks.ICE_ETHER_TRAPDOOR);
+        dropSelf(TMBlocks.SUGAR_CANE_BLOCK);
 
         // IceEtherrot
         LootItemCondition.Builder isIceEtherrotMaxAge = MatchBlock.blockMatches(

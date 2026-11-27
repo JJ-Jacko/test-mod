@@ -35,6 +35,7 @@ public class TMModelProvider extends FabricModelProvider {
         generators.createCropBlock(TMBlocks.ICE_ETHERROTS, BlockStateProperties.AGE_7, 0, 0, 1, 1, 2, 2, 2, 3);
         generators.createCropBlock(TMBlocks.STRAWBERRIES, BlockStateProperties.AGE_5, 0, 1, 2, 3, 4, 5);
         generators.createCropBlock(TMBlocks.CORNS, TMBlockStateProperties.AGE_8, 0, 1, 2, 3, 4, 5, 6, 7, 8);
+        generators.woodProvider(TMBlocks.SUGAR_CANE_BLOCK).logUVLocked(TMBlocks.SUGAR_CANE_BLOCK);
     }
 
     @Override

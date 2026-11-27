@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "test-mod:block/sugar_cane_block_x"
+    },
+    "axis=y": {
+      "model": "test-mod:block/sugar_cane_block_y"
+    },
+    "axis=z": {
+      "model": "test-mod:block/sugar_cane_block_z"
+    }
+  }
+}

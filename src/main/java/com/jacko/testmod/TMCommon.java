@@ -2,6 +2,7 @@ package com.jacko.testmod;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.item.v1.ItemComponentTooltipProviderRegistry;
+import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 
@@ -24,9 +25,15 @@ public class TMCommon implements ModInitializer {
 		TMComponents.init();
 		TMArmorEffects.init();
 		ItemComponentTooltipProviderRegistry.addAfter(DataComponents.DAMAGE, TMComponents.COUNT_CLICK);
+		registerFlammableBlocks();
 	}
 
 	public static Identifier id(String path) {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
+	}
+
+	private static void registerFlammableBlocks() {
+		FlammableBlockRegistry.getDefaultInstance()
+			.add(TMBlocks.SUGAR_CANE_BLOCK, 5, 5);
 	}
 }

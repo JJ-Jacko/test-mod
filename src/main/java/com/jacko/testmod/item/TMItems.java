@@ -149,6 +149,7 @@ public class TMItems {
     public static final Item ICE_ETHER_WALL = registerBlock(TMBlockItemIds.ICE_ETHER_WALL, TMBlocks.ICE_ETHER_WALL);
     public static final Item ICE_ETHER_DOOR = registerBlock(TMBlockItemIds.ICE_ETHER_DOOR, TMBlocks.ICE_ETHER_DOOR);
     public static final Item ICE_ETHER_TRAPDOOR = registerBlock(TMBlockItemIds.ICE_ETHER_TRAPDOOR, TMBlocks.ICE_ETHER_TRAPDOOR);
+    public static final Item SUGAR_CANE_BLOCK = registerBlock(TMBlockItemIds.SUGAR_CANE_BLOCK, TMBlocks.SUGAR_CANE_BLOCK);
     
     private static Item registerItem(
         final ResourceKey<Item> id,

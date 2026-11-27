@@ -44,6 +44,7 @@ public class TMRecipesProvider extends FabricRecipeProvider {
             public void buildRecipes() {
                 nineBlockStorageRecipes(RecipeCategory.MISC, TMItems.RAW_ICE_ETHER, RecipeCategory.BUILDING_BLOCKS, TMBlocks.RAW_ICE_ETHER_BLOCK);
                 nineBlockStorageRecipes(RecipeCategory.MISC, TMItems.ICE_ETHER, RecipeCategory.BUILDING_BLOCKS, TMBlocks.ICE_ETHER_BLOCK);
+                nineBlockStorageRecipes(RecipeCategory.MISC, Items.SUGAR_CANE, RecipeCategory.BUILDING_BLOCKS, TMBlocks.SUGAR_CANE_BLOCK);
 
 				// Shapeless
                 shapeless(RecipeCategory.BUILDING_BLOCKS, TMBlocks.ICE_ETHER_ORE)

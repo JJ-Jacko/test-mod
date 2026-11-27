@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.PressurePlateBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
@@ -129,6 +130,12 @@ public class TMBlocks {
             .instabreak()
             .sound(SoundType.CROP)
             .pushReaction(PushReaction.POPPED)
+    );
+    public static final Block SUGAR_CANE_BLOCK = register(
+        TMBlockItemIds.SUGAR_CANE_BLOCK,
+        RotatedPillarBlock::new,
+        Blocks.logProperties(MapColor.COLOR_LIGHT_GREEN, MapColor.PLANT, SoundType.GRASS)
+            .strength(1.0F)
     );
     
     private static Block register(
