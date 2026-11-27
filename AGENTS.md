@@ -3,7 +3,7 @@
 ## Load API
 ### Existing API questions
 * Minecraft Java Document: `build/docs/MC-doc`
-* Fabric API Java Document: `https://maven.fabricmc.net/docs/fabric-api-0.165.0+26.3/`
+* Fabric API Java Document: `https://maven.fabricmc.net/docs/fabric-api-0.167.0+26.3/`
 * Fabric Loader Java Document: `https://maven.fabricmc.net/docs/fabric-loader-0.20.1/`
 
 ### Concrete implementation
