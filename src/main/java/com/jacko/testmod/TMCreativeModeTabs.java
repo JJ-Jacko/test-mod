@@ -63,6 +63,7 @@ public class TMCreativeModeTabs {
             output.accept(TMItems.ICE_ETHER_DOOR);
             output.accept(TMItems.ICE_ETHER_TRAPDOOR);
             output.accept(TMItems.SUGAR_CANE_BLOCK);
+            output.accept(TMItems.GREEN_LAMP);
         }))
         .build();
     

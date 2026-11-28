@@ -137,6 +137,13 @@ public class TMBlocks {
         Blocks.logProperties(MapColor.COLOR_LIGHT_GREEN, MapColor.PLANT, SoundType.GRASS)
             .strength(1.0F)
     );
+    public static final Block GREEN_LAMP = register(
+        TMBlockItemIds.GREEN_LAMP,
+        GreenLampBlock::new,
+        BlockBehaviour.Properties.of()
+            .sound(SoundType.LANTERN)
+            .lightLevel(GreenLampBlock::getLuminance)
+    );
     
     private static Block register(
             final ResourceKey<Block> id,

@@ -1,5 +1,6 @@
 package com.jacko.testmod.dataGen;
 
+import com.jacko.testmod.block.GreenLampBlock;
 import com.jacko.testmod.block.TMBlocks;
 import com.jacko.testmod.block.state.properties.TMBlockStateProperties;
 import com.jacko.testmod.item.TMItems;
@@ -8,7 +9,11 @@ import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.MultiVariant;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 public class TMModelProvider extends FabricModelProvider {
@@ -22,6 +27,7 @@ public class TMModelProvider extends FabricModelProvider {
         generators.createTrivialCube(TMBlocks.ICE_ETHER_ORE);
         generators.createTrivialCube(TMBlocks.DEEPSLATE_ICE_ETHER_ORE);
         generators.createTrivialCube(TMBlocks.RAW_ICE_ETHER_BLOCK);
+        createGreenLamp(generators);
         generators.family(TMBlocks.ICE_ETHER_BLOCK)
             .stairs(TMBlocks.ICE_ETHER_STAIRS)
             .slab(TMBlocks.ICE_ETHER_SLAB)
@@ -62,5 +68,11 @@ public class TMModelProvider extends FabricModelProvider {
         generators.generateFlatItem(TMItems.ANTHRACITE, ModelTemplates.FLAT_ITEM);
         generators.generateFlatItem(TMItems.PROSPECTOR, ModelTemplates.FLAT_ITEM);
         generators.generateFlatItem(TMItems.COUNTER, ModelTemplates.FLAT_ITEM);
+    }
+
+    private void createGreenLamp(BlockModelGenerators generators) {
+        MultiVariant off = BlockModelGenerators.plainVariant(TexturedModel.CUBE.create(TMBlocks.GREEN_LAMP, generators.modelOutput));
+        MultiVariant on = BlockModelGenerators.plainVariant(generators.createSuffixedVariant(TMBlocks.GREEN_LAMP, "_on", ModelTemplates.CUBE_ALL, TextureMapping::cube));
+        generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(TMBlocks.GREEN_LAMP).with(BlockModelGenerators.createBooleanModelDispatch(GreenLampBlock.ACTIVATED, on, off)));
     }
 }

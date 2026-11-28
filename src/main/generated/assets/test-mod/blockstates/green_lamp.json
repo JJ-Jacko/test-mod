@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activated=false": {
+      "model": "test-mod:block/green_lamp"
+    },
+    "activated=true": {
+      "model": "test-mod:block/green_lamp_on"
+    }
+  }
+}

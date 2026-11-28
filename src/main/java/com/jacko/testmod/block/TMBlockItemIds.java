@@ -24,6 +24,7 @@ public class TMBlockItemIds {
 	public static final BlockItemId STRAWBERRY_CROP = create("strawberries", "strawberry_seeds");
 	public static final BlockItemId CORN_CROP = create("corns", "corn_seeds");
 	public static final BlockItemId SUGAR_CANE_BLOCK = create("sugar_cane_block");
+	public static final BlockItemId GREEN_LAMP = create("green_lamp");
     
     private static BlockItemId create(final String name) {
         Identifier id = TMCommon.id(name);

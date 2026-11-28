@@ -33,6 +33,7 @@ public class TMLangENProvider extends FabricLanguageProvider {
         builder.add(TMBlocks.ICE_ETHER_TRAPDOOR, "Ice Ether Trapdoor");
         builder.add(TMBlocks.ICE_ETHERROTS, "Ice Etherrots");
         builder.add(TMBlocks.SUGAR_CANE_BLOCK, "Sugar Cane Bale");
+        builder.add(TMBlocks.GREEN_LAMP, "Green Lamp");
         
         builder.add(TMItems.CHEESE, "Cheese");
         builder.add(TMItems.CORN, "Corn");

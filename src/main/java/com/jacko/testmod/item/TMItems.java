@@ -150,6 +150,7 @@ public class TMItems {
     public static final Item ICE_ETHER_DOOR = registerBlock(TMBlockItemIds.ICE_ETHER_DOOR, TMBlocks.ICE_ETHER_DOOR);
     public static final Item ICE_ETHER_TRAPDOOR = registerBlock(TMBlockItemIds.ICE_ETHER_TRAPDOOR, TMBlocks.ICE_ETHER_TRAPDOOR);
     public static final Item SUGAR_CANE_BLOCK = registerBlock(TMBlockItemIds.SUGAR_CANE_BLOCK, TMBlocks.SUGAR_CANE_BLOCK);
+    public static final Item GREEN_LAMP = registerBlock(TMBlockItemIds.GREEN_LAMP, TMBlocks.GREEN_LAMP);
     
     private static Item registerItem(
         final ResourceKey<Item> id,
