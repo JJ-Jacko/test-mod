@@ -1,4 +1,4 @@
-package com.jacko.testmod.dataGen;
+package com.jacko.testmod.datagen;
 
 import java.util.concurrent.CompletableFuture;
 

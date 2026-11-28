@@ -17,7 +17,7 @@
 			"com.jacko.testmod.TMCommon"
 		],
 		"fabric-datagen": [
-			"com.jacko.testmod.dataGen.TMData"
+			"com.jacko.testmod.datagen.TMData"
 		]
 	},
 	"mixins": [

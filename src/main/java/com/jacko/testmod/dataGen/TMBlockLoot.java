@@ -1,4 +1,4 @@
-package com.jacko.testmod.dataGen;
+package com.jacko.testmod.datagen;
 
 import com.jacko.testmod.block.CornBlock;
 import com.jacko.testmod.block.IceEtherrotBlock;
