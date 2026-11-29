@@ -61,6 +61,9 @@ public class TMLangENProvider extends FabricLanguageProvider {
         builder.add(TMItems.PROSPECTOR, "Prospector");
         builder.add(TMItems.COUNTER, "Counter");
 
+        builder.add("item.minecraft.potion.effect.tater", "Potion of Tater");
+        builder.add("item.minecraft.splash_potion.effect.tater", "Splash Potion of Tater");
+        builder.add("item.minecraft.lingering_potion.effect.tater", "Lingering Potion of Tater");
         builder.add("test_mod_items.test-mod", "Test Mod Items");
         builder.add(ComponentWithTooltip.TRANSLATION_INFO, "Used %1$s times");
     }

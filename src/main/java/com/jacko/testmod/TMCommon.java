@@ -11,6 +11,7 @@ import org.slf4j.LoggerFactory;
 
 import com.jacko.testmod.block.TMBlocks;
 import com.jacko.testmod.item.TMItems;
+import com.jacko.testmod.item.alchemy.TMPotions;
 import com.jacko.testmod.util.TMArmorEffects;
 
 public class TMCommon implements ModInitializer {
@@ -20,6 +21,7 @@ public class TMCommon implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		TMItems.init();
+		TMPotions.init();
 		TMBlocks.init();
 		TMCreativeModeTabs.init();
 		TMComponents.init();

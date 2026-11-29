@@ -5,6 +5,7 @@ import java.util.concurrent.CompletableFuture;
 
 import com.jacko.testmod.block.TMBlocks;
 import com.jacko.testmod.item.TMItems;
+import com.jacko.testmod.item.alchemy.TMPotions;
 import com.jacko.testmod.tags.TMItemTags;
 import com.jacko.testmod.TMCommon;
 
@@ -12,11 +13,14 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup.Provider;
+import net.minecraft.data.recipes.BrewingRecipeBuilder;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
@@ -213,6 +217,12 @@ public class TMRecipesProvider extends FabricRecipeProvider {
                 )
                     .unlockedBy(getHasName(Items.ROTTEN_FLESH), has(Items.ROTTEN_FLESH))
                     .save(output, TMCommon.id("campfire_rotten_flesh_to_leather").toString());
+                
+                // Potions
+                for (Item potion : List.of(Items.POTION, Items.SPLASH_POTION, Items.LINGERING_POTION)) {
+                    BrewingRecipeBuilder.brewingMix(potion, Potions.AWKWARD, Items.POTATO, TMPotions.TATER)
+                        .save(output, TMCommon.id(String.format("brewing/%s_awkward_potato", getItemName(potion))).toString());
+                }
             }
         };
     }
