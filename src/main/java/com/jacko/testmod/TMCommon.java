@@ -10,6 +10,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.jacko.testmod.block.TMBlocks;
+import com.jacko.testmod.entity.TMEntityTypes;
 import com.jacko.testmod.item.TMItems;
 import com.jacko.testmod.item.alchemy.TMPotions;
 import com.jacko.testmod.util.TMArmorEffects;
@@ -26,6 +27,7 @@ public class TMCommon implements ModInitializer {
 		TMCreativeModeTabs.init();
 		TMComponents.init();
 		TMArmorEffects.init();
+		TMEntityTypes.init();
 		ItemComponentTooltipProviderRegistry.addAfter(DataComponents.DAMAGE, TMComponents.COUNT_CLICK);
 		registerFlammableBlocks();
 	}
