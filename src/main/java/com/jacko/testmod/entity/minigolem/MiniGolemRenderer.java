@@ -8,13 +8,13 @@ import com.jacko.testmod.entity.TMEntityModelLayers;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 
-public class MiniGolemRenderer extends MobRenderer<MiniGolem, MiniGolemEntityRenderState, MiniGolemEntityModel> {
+public class MiniGolemRenderer extends MobRenderer<MiniGolem, MiniGolemEntityRenderState, MiniGolemModel> {
     private static Identifier TEXTURE = TMCommon.getModelTexture("mini_golem.png");
     
     public MiniGolemRenderer(Context context) {
         super(
             context,
-            new MiniGolemEntityModel(context.bakeLayer(TMEntityModelLayers.MINI_GOLEM)),
+            new MiniGolemModel(context.bakeLayer(TMEntityModelLayers.MINI_GOLEM)),
             0.375F
         );
     }

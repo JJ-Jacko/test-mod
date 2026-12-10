@@ -10,19 +10,19 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
-public class MiniGolemEntityModel extends EntityModel<MiniGolemEntityRenderState> {
+public class MiniGolemModel extends EntityModel<MiniGolemEntityRenderState> {
     private final ModelPart head;
     private final ModelPart leftLeg;
     private final ModelPart rightLeg;
     
-    public MiniGolemEntityModel(ModelPart root) {
+    public MiniGolemModel(ModelPart root) {
         super(root);
         this.head = root.getChild(PartNames.HEAD);
         this.leftLeg = root.getChild(PartNames.LEFT_LEG);
         this.rightLeg = root.getChild(PartNames.RIGHT_LEG);
     }
 
-    public static LayerDefinition getTextureModelData() {
+    public static LayerDefinition create() {
         MeshDefinition modelData = new MeshDefinition();
         PartDefinition root = modelData.getRoot();
         root.addOrReplaceChild(
