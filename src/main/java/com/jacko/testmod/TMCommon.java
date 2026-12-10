@@ -19,6 +19,8 @@ public class TMCommon implements ModInitializer {
 	public static final String MOD_ID = "test-mod";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
+	private static final String MODEL_DIR = "textures/entity/";
+
 	@Override
 	public void onInitialize() {
 		TMItems.init();
@@ -34,6 +36,10 @@ public class TMCommon implements ModInitializer {
 
 	public static Identifier id(String path) {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
+	}
+
+	public static Identifier getModelTexture(String name) {
+		return id(MODEL_DIR + name);
 	}
 
 	private static void registerFlammableBlocks() {

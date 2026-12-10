@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 
 public class MiniGolemRenderer extends MobRenderer<MiniGolem, MiniGolemEntityRenderState, MiniGolemEntityModel> {
-    private static Identifier TEXTURE = TMCommon.id("textures/entity/mini_golem.png");
+    private static Identifier TEXTURE = TMCommon.getModelTexture("mini_golem.png");
     
     public MiniGolemRenderer(Context context) {
         super(
