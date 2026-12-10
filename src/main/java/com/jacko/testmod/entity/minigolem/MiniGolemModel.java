@@ -8,9 +8,10 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.util.Mth;
 
-public class MiniGolemModel extends EntityModel<MiniGolemEntityRenderState> {
+public class MiniGolemModel extends EntityModel<LivingEntityRenderState> {
     private final ModelPart head;
     private final ModelPart leftLeg;
     private final ModelPart rightLeg;
@@ -50,7 +51,7 @@ public class MiniGolemModel extends EntityModel<MiniGolemEntityRenderState> {
     }
 
     @Override
-    public void setupAnim(MiniGolemEntityRenderState state) {
+    public void setupAnim(LivingEntityRenderState state) {
         super.setupAnim(state);
 
         this.head.xRot = state.xRot * Mth.DEG_TO_RAD;

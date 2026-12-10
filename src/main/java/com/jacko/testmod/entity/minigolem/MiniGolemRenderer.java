@@ -6,9 +6,10 @@ import com.jacko.testmod.TMCommon;
 import com.jacko.testmod.entity.TMEntityModelLayers;
 
 import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
 
-public class MiniGolemRenderer extends MobRenderer<MiniGolem, MiniGolemEntityRenderState, MiniGolemModel> {
+public class MiniGolemRenderer extends MobRenderer<MiniGolem, LivingEntityRenderState, MiniGolemModel> {
     private static Identifier TEXTURE = TMCommon.getModelTexture("mini_golem.png");
     
     public MiniGolemRenderer(Context context) {
@@ -20,13 +21,13 @@ public class MiniGolemRenderer extends MobRenderer<MiniGolem, MiniGolemEntityRen
     }
 
     @Override
-    public Identifier getTextureLocation(MiniGolemEntityRenderState state) {
+    public Identifier getTextureLocation(LivingEntityRenderState state) {
         return TEXTURE;
     }
 
     @Override
-    public MiniGolemEntityRenderState createRenderState() {
-        return new MiniGolemEntityRenderState();
+    public LivingEntityRenderState createRenderState() {
+        return new LivingEntityRenderState();
     }
 
 }
