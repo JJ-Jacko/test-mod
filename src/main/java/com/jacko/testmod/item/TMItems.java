@@ -7,6 +7,7 @@ import com.jacko.testmod.TMCommon;
 import com.jacko.testmod.TMComponents;
 import com.jacko.testmod.block.TMBlockItemIds;
 import com.jacko.testmod.block.TMBlocks;
+import com.jacko.testmod.entity.TMEntityTypes;
 import com.jacko.testmod.item.component.ComponentWithTooltip;
 import com.jacko.testmod.item.custom.CounterItem;
 import com.jacko.testmod.item.custom.ProspectorItem;
@@ -17,8 +18,10 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Registry;
 import net.minecraft.references.BlockItemId;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
@@ -133,6 +136,10 @@ public class TMItems {
             .food(TMFoods.CORN)
             .compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)
     );
+    public static final Item MINI_GOLEM_SPAWN_EGG = registerSpawnEgg(
+        TMItemIds.MINI_GOLEM_SPAWN_EGG,
+        TMEntityTypes.MINI_GOLEM
+    );
 
     // Blocks
     public static final Item CONDENSED_DIRT = registerBlock(TMBlockItemIds.CONDENSED_DIRT, TMBlocks.CONDENSED_DIRT);
@@ -214,6 +221,13 @@ public class TMItems {
 
     private static Function<Item.Properties, Item> createBlockItemWithCustomItemName(final Block block) {
         return p -> new BlockItem(block, p.useItemDescriptionPrefix());
+    }
+
+    private static Item registerSpawnEgg(
+            final ResourceKey<Item> id,
+            final EntityType<?> type
+    ) {
+        return registerItem(id, SpawnEggItem::new, new Item.Properties().spawnEgg(type));
     }
 
     public static void init() {
