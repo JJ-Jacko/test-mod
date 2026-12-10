@@ -11,6 +11,10 @@ public class TMClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		TMEntityModelLayers.registerModelLayers();
+		registerEntityRenderers();
+	}
+	
+	private static void registerEntityRenderers() {
 		EntityRenderers.register(TMEntityTypes.MINI_GOLEM, MiniGolemRenderer::new);
 	}
 }
