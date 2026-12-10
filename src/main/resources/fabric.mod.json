@@ -16,6 +16,9 @@
 		"main": [
 			"com.jacko.testmod.TMCommon"
 		],
+		"client": [
+			"com.jacko.testmod.TMClient"
+		],
 		"fabric-datagen": [
 			"com.jacko.testmod.datagen.TMData"
 		]

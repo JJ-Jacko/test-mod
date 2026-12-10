@@ -1,10 +1,16 @@
 package com.jacko.testmod;
 
+import com.jacko.testmod.entity.MiniGolemEntityRenderer;
+import com.jacko.testmod.entity.TMEntityModelLayers;
+import com.jacko.testmod.entity.TMEntityTypes;
+
 import net.fabricmc.api.ClientModInitializer;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 
 public class TMClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-		// This entrypoint is suitable for setting up client-specific logic, such as rendering.
+		TMEntityModelLayers.registerModelLayers();
+		EntityRenderers.register(TMEntityTypes.MINI_GOLEM, MiniGolemEntityRenderer::new);
 	}
 }
