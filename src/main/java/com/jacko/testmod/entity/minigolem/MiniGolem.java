@@ -24,7 +24,7 @@ public class MiniGolem extends PathfinderMob {
         this(TMEntityTypes.MINI_GOLEM, level);
     }
 
-    public static AttributeSupplier.Builder createMiniGolemAttributes() {
+    public static AttributeSupplier.Builder createAttributes() {
         return PathfinderMob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 5)
             .add(Attributes.TEMPT_RANGE, 10)
