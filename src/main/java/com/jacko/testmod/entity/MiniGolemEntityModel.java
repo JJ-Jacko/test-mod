@@ -8,6 +8,7 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.util.Mth;
 
 public class MiniGolemEntityModel extends EntityModel<MiniGolemEntityRenderState> {
     private final ModelPart head;
@@ -46,5 +47,17 @@ public class MiniGolemEntityModel extends EntityModel<MiniGolemEntityRenderState
         );
         
         return LayerDefinition.create(modelData, 64, 32);
+    }
+
+    @Override
+    public void setupAnim(MiniGolemEntityRenderState state) {
+        super.setupAnim(state);
+
+        this.head.xRot = state.xRot * Mth.DEG_TO_RAD;
+        this.head.yRot = state.yRot * Mth.DEG_TO_RAD;
+        float limbSwingAmpliude = state.walkAnimationSpeed;
+        float limbSwingAnimationProgress = state.walkAnimationPos;
+        this.leftLeg.xRot = Mth.cos(limbSwingAnimationProgress * 0.2F + Mth.PI) * 1.4F * limbSwingAmpliude;
+        this.rightLeg.xRot = Mth.cos(limbSwingAnimationProgress * 0.2F) * 1.4F * limbSwingAmpliude;
     }
 }
