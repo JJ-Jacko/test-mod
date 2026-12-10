@@ -3,7 +3,7 @@ package com.jacko.testmod.entity.minigolem;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 
 import com.jacko.testmod.TMCommon;
-import com.jacko.testmod.entity.TMEntityModelLayers;
+import com.jacko.testmod.entity.TMModelLayers;
 
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
@@ -15,7 +15,7 @@ public class MiniGolemRenderer extends MobRenderer<MiniGolem, LivingEntityRender
     public MiniGolemRenderer(Context context) {
         super(
             context,
-            new MiniGolemModel(context.bakeLayer(TMEntityModelLayers.MINI_GOLEM)),
+            new MiniGolemModel(context.bakeLayer(TMModelLayers.MINI_GOLEM)),
             0.375F
         );
     }
