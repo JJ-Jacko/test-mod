@@ -1,6 +1,7 @@
 package com.jacko.testmod.entity;
 
 import com.jacko.testmod.TMCommon;
+import com.jacko.testmod.entity.minigolem.MiniGolemEntityModel;
 
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.model.geom.ModelLayerLocation;

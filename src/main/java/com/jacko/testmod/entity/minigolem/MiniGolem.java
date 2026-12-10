@@ -1,4 +1,6 @@
-package com.jacko.testmod.entity;
+package com.jacko.testmod.entity.minigolem;
+
+import com.jacko.testmod.entity.TMEntityTypes;
 
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.PathfinderMob;
@@ -13,12 +15,12 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 
-public class MiniGolemEntity extends PathfinderMob {
-    public MiniGolemEntity(EntityType<? extends PathfinderMob> type, Level level) {
+public class MiniGolem extends PathfinderMob {
+    public MiniGolem(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
     }
     
-    public MiniGolemEntity(Level level) {
+    public MiniGolem(Level level) {
         this(TMEntityTypes.MINI_GOLEM, level);
     }
 

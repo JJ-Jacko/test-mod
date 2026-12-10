@@ -1,6 +1,7 @@
 package com.jacko.testmod.entity;
 
 import com.jacko.testmod.TMCommon;
+import com.jacko.testmod.entity.minigolem.MiniGolem;
 
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
@@ -13,11 +14,11 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 
 public class TMEntityTypes {
-    public static final EntityType<MiniGolemEntity> MINI_GOLEM = register(
+    public static final EntityType<MiniGolem> MINI_GOLEM = register(
         TMEntityTypeIds.MINI_GOLEM,
-        EntityType.Builder.<MiniGolemEntity>of(MiniGolemEntity::new, MobCategory.MISC)
+        EntityType.Builder.<MiniGolem>of(MiniGolem::new, MobCategory.MISC)
             .sized(0.6F, 1.95F),
-        MiniGolemEntity.createMiniGolemAttributes()
+        MiniGolem.createMiniGolemAttributes()
     );
     
     private static <T extends Entity> EntityType<T> register(

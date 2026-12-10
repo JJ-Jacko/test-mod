@@ -1,4 +1,4 @@
-package com.jacko.testmod.entity;
+package com.jacko.testmod.entity.minigolem;
 
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
