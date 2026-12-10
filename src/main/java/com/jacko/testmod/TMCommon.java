@@ -10,6 +10,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.jacko.testmod.block.TMBlocks;
+import com.jacko.testmod.entity.TMEntityTypes;
 import com.jacko.testmod.item.TMItems;
 import com.jacko.testmod.item.alchemy.TMPotions;
 import com.jacko.testmod.util.TMArmorEffects;
@@ -17,6 +18,8 @@ import com.jacko.testmod.util.TMArmorEffects;
 public class TMCommon implements ModInitializer {
 	public static final String MOD_ID = "test-mod";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+
+	private static final String MODEL_DIR = "textures/entity/";
 
 	@Override
 	public void onInitialize() {
@@ -26,12 +29,17 @@ public class TMCommon implements ModInitializer {
 		TMCreativeModeTabs.init();
 		TMComponents.init();
 		TMArmorEffects.init();
+		TMEntityTypes.init();
 		ItemComponentTooltipProviderRegistry.addAfter(DataComponents.DAMAGE, TMComponents.COUNT_CLICK);
 		registerFlammableBlocks();
 	}
 
 	public static Identifier id(String path) {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
+	}
+
+	public static Identifier getModelTexture(String name) {
+		return id(MODEL_DIR + name);
 	}
 
 	private static void registerFlammableBlocks() {
