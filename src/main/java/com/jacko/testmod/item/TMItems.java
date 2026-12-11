@@ -140,6 +140,10 @@ public class TMItems {
         TMItemIds.MINI_GOLEM_SPAWN_EGG,
         TMEntities.MINI_GOLEM
     );
+    public static final Item GOLD_GOLEM_SPAWN_EGG = registerSpawnEgg(
+        TMItemIds.GOLD_GOLEM_SPAWN_EGG,
+        TMEntities.GOLD_GOLEM
+    );
 
     // Blocks
     public static final Item CONDENSED_DIRT = registerBlock(TMBlockItemIds.CONDENSED_DIRT, TMBlocks.CONDENSED_DIRT);

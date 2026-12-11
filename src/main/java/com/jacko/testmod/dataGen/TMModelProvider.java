@@ -69,6 +69,7 @@ public class TMModelProvider extends FabricModelProvider {
         generators.generateFlatItem(TMItems.PROSPECTOR, ModelTemplates.FLAT_ITEM);
         generators.generateFlatItem(TMItems.COUNTER, ModelTemplates.FLAT_ITEM);
         generators.generateFlatItem(TMItems.MINI_GOLEM_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
+        generators.generateFlatItem(TMItems.GOLD_GOLEM_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
     }
 
     private void createGreenLamp(BlockModelGenerators generators) {

@@ -30,6 +30,7 @@ public class TMItemIds {
     public static final ResourceKey<Item> PROSPECTOR = create("prospector"); 
     public static final ResourceKey<Item> COUNTER = create("counter"); 
     public static final ResourceKey<Item> MINI_GOLEM_SPAWN_EGG = create("mini_golem_spawn_egg"); 
+    public static final ResourceKey<Item> GOLD_GOLEM_SPAWN_EGG = create("gold_golem_spawn_egg"); 
     
     public static ResourceKey<Item> create(String name) {
         // Create the item key.
