@@ -6,7 +6,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 
-public class TMEntityTypeIds {
+public class TMEntityIds {
     public static final ResourceKey<EntityType<?>> MINI_GOLEM = create("mini_golem");
 
     private static ResourceKey<EntityType<?>> create(final String name) {

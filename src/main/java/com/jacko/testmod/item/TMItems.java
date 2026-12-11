@@ -7,7 +7,7 @@ import com.jacko.testmod.TMCommon;
 import com.jacko.testmod.TMComponents;
 import com.jacko.testmod.block.TMBlockItemIds;
 import com.jacko.testmod.block.TMBlocks;
-import com.jacko.testmod.entity.TMEntityTypes;
+import com.jacko.testmod.entity.TMEntities;
 import com.jacko.testmod.item.component.ComponentWithTooltip;
 import com.jacko.testmod.item.custom.CounterItem;
 import com.jacko.testmod.item.custom.ProspectorItem;
@@ -138,7 +138,7 @@ public class TMItems {
     );
     public static final Item MINI_GOLEM_SPAWN_EGG = registerSpawnEgg(
         TMItemIds.MINI_GOLEM_SPAWN_EGG,
-        TMEntityTypes.MINI_GOLEM
+        TMEntities.MINI_GOLEM
     );
 
     // Blocks

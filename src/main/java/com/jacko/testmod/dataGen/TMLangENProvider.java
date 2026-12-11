@@ -3,7 +3,7 @@ package com.jacko.testmod.datagen;
 import java.util.concurrent.CompletableFuture;
 
 import com.jacko.testmod.block.TMBlocks;
-import com.jacko.testmod.entity.TMEntityTypes;
+import com.jacko.testmod.entity.TMEntities;
 import com.jacko.testmod.item.TMItems;
 import com.jacko.testmod.item.component.ComponentWithTooltip;
 
@@ -64,7 +64,7 @@ public class TMLangENProvider extends FabricLanguageProvider {
         builder.add(TMItems.MINI_GOLEM_SPAWN_EGG, "Mini Golem Spawn Egg");
 
         // Entity
-        builder.add(TMEntityTypes.MINI_GOLEM, "Mini Golem");
+        builder.add(TMEntities.MINI_GOLEM, "Mini Golem");
 
         builder.add("item.minecraft.potion.effect.tater", "Potion of Tater");
         builder.add("item.minecraft.splash_potion.effect.tater", "Splash Potion of Tater");

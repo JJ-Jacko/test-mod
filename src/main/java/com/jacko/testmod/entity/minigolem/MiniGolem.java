@@ -1,6 +1,6 @@
 package com.jacko.testmod.entity.minigolem;
 
-import com.jacko.testmod.entity.TMEntityTypes;
+import com.jacko.testmod.entity.TMEntities;
 
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.PathfinderMob;
@@ -21,7 +21,7 @@ public class MiniGolem extends PathfinderMob {
     }
     
     public MiniGolem(Level level) {
-        this(TMEntityTypes.MINI_GOLEM, level);
+        this(TMEntities.MINI_GOLEM, level);
     }
 
     public static AttributeSupplier.Builder createAttributes() {

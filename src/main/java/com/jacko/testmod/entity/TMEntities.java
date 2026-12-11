@@ -11,9 +11,9 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 
-public class TMEntityTypes {
+public class TMEntities {
     public static final EntityType<MiniGolem> MINI_GOLEM = register(
-        TMEntityTypeIds.MINI_GOLEM,
+        TMEntityIds.MINI_GOLEM,
         EntityType.Builder.<MiniGolem>of(MiniGolem::new, MobCategory.MISC)
             .sized(0.6F, 1.95F)
     );
