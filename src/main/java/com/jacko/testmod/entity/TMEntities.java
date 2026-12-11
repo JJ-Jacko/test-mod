@@ -1,6 +1,7 @@
 package com.jacko.testmod.entity;
 
 import com.jacko.testmod.TMCommon;
+import com.jacko.testmod.entity.gold_golem.GoldGolem;
 import com.jacko.testmod.entity.minigolem.MiniGolem;
 
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
@@ -17,6 +18,12 @@ public class TMEntities {
         EntityType.Builder.<MiniGolem>of(MiniGolem::new, MobCategory.MISC)
             .sized(0.6F, 1.95F)
     );
+    public static final EntityType<GoldGolem> GOLD_GOLEM = register(
+		TMEntityIds.GOLD_GOLEM,
+        EntityType.Builder.of(GoldGolem::new, MobCategory.MISC)
+            .sized(1.4F, 2.7F)
+            .clientTrackingRange(10)
+	);
     
     private static <T extends Entity> EntityType<T> register(
             final ResourceKey<EntityType<?>> id,
@@ -28,5 +35,6 @@ public class TMEntities {
     public static void init() {
         TMCommon.LOGGER.info("Initializing entities...");
         FabricDefaultAttributeRegistry.register(MINI_GOLEM, MiniGolem.createAttributes());
+        FabricDefaultAttributeRegistry.register(GOLD_GOLEM, GoldGolem.createAttributes());
     }
 }
