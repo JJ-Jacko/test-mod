@@ -62,9 +62,11 @@ public class TMLangENProvider extends FabricLanguageProvider {
         builder.add(TMItems.PROSPECTOR, "Prospector");
         builder.add(TMItems.COUNTER, "Counter");
         builder.add(TMItems.MINI_GOLEM_SPAWN_EGG, "Mini Golem Spawn Egg");
+        builder.add(TMItems.GOLD_GOLEM_SPAWN_EGG, "Gold Golem Spawn Egg");
 
         // Entity
         builder.add(TMEntities.MINI_GOLEM, "Mini Golem");
+        builder.add(TMEntities.GOLD_GOLEM, "Gold Golem");
 
         builder.add("item.minecraft.potion.effect.tater", "Potion of Tater");
         builder.add("item.minecraft.splash_potion.effect.tater", "Splash Potion of Tater");
