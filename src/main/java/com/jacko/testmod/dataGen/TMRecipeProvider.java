@@ -26,8 +26,8 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 
-public class TMRecipesProvider extends FabricRecipeProvider {
-    public TMRecipesProvider(FabricPackOutput output, CompletableFuture<Provider> registriesFuture) {
+public class TMRecipeProvider extends FabricRecipeProvider {
+    public TMRecipeProvider(FabricPackOutput output, CompletableFuture<Provider> registriesFuture) {
         super(output, registriesFuture);
     }
 

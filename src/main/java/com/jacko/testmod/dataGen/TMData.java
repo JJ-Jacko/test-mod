@@ -15,10 +15,10 @@ public class TMData implements DataGeneratorEntrypoint {
 		pack.addProvider(TMLangENProvider::new);
 		pack.addProvider(TMModelProvider::new);
 		pack.addProvider(TMBlockLoot::new);
-		pack.addProvider(TMBlockTagsProvider::new);
+		pack.addProvider(TMBlockItemTagsProvider::new);
 		pack.addProvider(TMVillagerTradesTagsProvider::new);
 		pack.addProvider(TMItemTagsProvider::new);
-		pack.addProvider(TMRecipesProvider::new);
+		pack.addProvider(TMRecipeProvider::new);
 		pack.addProvider(TMVillagerTradesProvider::new);
 	}
 

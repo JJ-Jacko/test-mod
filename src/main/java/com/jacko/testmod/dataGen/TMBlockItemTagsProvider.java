@@ -11,8 +11,8 @@ import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.BlockTags;
 
-public class TMBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
-    public TMBlockTagsProvider(FabricPackOutput output, CompletableFuture<Provider> registryLookupFuture) {
+public class TMBlockItemTagsProvider extends FabricTagsProvider.BlockTagsProvider {
+    public TMBlockItemTagsProvider(FabricPackOutput output, CompletableFuture<Provider> registryLookupFuture) {
         super(output, registryLookupFuture);
     }
 
