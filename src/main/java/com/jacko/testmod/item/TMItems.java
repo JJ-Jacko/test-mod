@@ -10,6 +10,7 @@ import com.jacko.testmod.block.TMBlocks;
 import com.jacko.testmod.entity.TMEntities;
 import com.jacko.testmod.item.component.ComponentWithTooltip;
 import com.jacko.testmod.item.custom.CounterItem;
+import com.jacko.testmod.item.custom.HotTaterItem;
 import com.jacko.testmod.item.custom.ProspectorItem;
 import com.jacko.testmod.item.equipment.TMArmorMaterials;
 import com.jacko.testmod.tags.TMBlockTags;
@@ -24,6 +25,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 public class TMItems {
@@ -38,6 +40,7 @@ public class TMItems {
     );
     public static final Item HOT_TATER = registerItem(
         TMItemIds.HOT_TATER,
+        HotTaterItem::new,
         new Item.Properties()
     );
     public static final Item QUARK_GLUON_PLASMA = registerItem(TMItemIds.QUARK_GLUON_PLASMA);
@@ -240,5 +243,6 @@ public class TMItems {
 
     public static void init() {
         TMCommon.LOGGER.info("Initializing items...");
+        DispenserBlock.registerProjectileBehavior(HOT_TATER);
     }
 }

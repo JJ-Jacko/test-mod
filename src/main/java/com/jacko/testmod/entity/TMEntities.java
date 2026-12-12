@@ -3,6 +3,7 @@ package com.jacko.testmod.entity;
 import com.jacko.testmod.TMCommon;
 import com.jacko.testmod.entity.gold_golem.GoldGolem;
 import com.jacko.testmod.entity.minigolem.MiniGolem;
+import com.jacko.testmod.entity.projectile.HotTater;
 
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
@@ -24,6 +25,14 @@ public class TMEntities {
             .sized(1.4F, 2.7F)
             .clientTrackingRange(10)
 	);
+    public static final EntityType<HotTater> HOT_TATER = register(
+        TMEntityIds.HOT_TATER,
+        EntityType.Builder.<HotTater>of(HotTater::new, MobCategory.MISC)
+            .noLootTable()
+            .sized(0.25F, 0.25F)
+            .clientTrackingRange(4)
+            .updateInterval(10)
+    );
     
     private static <T extends Entity> EntityType<T> register(
             final ResourceKey<EntityType<?>> id,

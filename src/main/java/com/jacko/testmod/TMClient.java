@@ -10,6 +10,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.model.animal.golem.IronGolemModel;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 
 public class TMClient implements ClientModInitializer {
 	@Override
@@ -21,6 +22,7 @@ public class TMClient implements ClientModInitializer {
 	private static void registerEntityRenderers() {
 		EntityRenderers.register(TMEntities.MINI_GOLEM, MiniGolemRenderer::new);
 		EntityRenderers.register(TMEntities.GOLD_GOLEM, GoldGolemRenderer::new);
+		EntityRenderers.register(TMEntities.HOT_TATER, ThrownItemRenderer::new);
 	}
 
 	private static void registerLayerDefinitions() {
