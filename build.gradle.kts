@@ -1,4 +1,5 @@
 import org.gradle.api.tasks.javadoc.Javadoc
+import org.gradle.external.javadoc.StandardJavadocDocletOptions
 
 plugins {
 	id("net.fabricmc.fabric-loom")
@@ -89,6 +90,27 @@ tasks.register<Javadoc>("javadoc-mc") {
 		),
 	)
 	destinationDir = layout.buildDirectory.dir("docs/MC-doc").get().asFile
+}
+
+tasks.register<Javadoc>("javadoc-with-mc-fabric") {
+	group = "documentation"
+	description = "Generates project Javadoc with links to Minecraft, Fabric API, and Fabric Loader."
+	dependsOn("javadoc-mc")
+
+	val mainSourceSet = sourceSets.main.get()
+	source = mainSourceSet.allJava
+	classpath = mainSourceSet.compileClasspath
+	destinationDir = layout.buildDirectory.dir("docs/javadoc-with-mc-fabric").get().asFile
+
+	options {
+		val javadocOptions = this as StandardJavadocDocletOptions
+		javadocOptions.links("https://maven.fabricmc.net/docs/fabric-api-${providers.gradleProperty("fabric_api_version").get()}/")
+		javadocOptions.links("https://maven.fabricmc.net/docs/fabric-loader-${providers.gradleProperty("loader_version").get()}/")
+		javadocOptions.linksOffline(
+			"../MC-doc",
+			layout.buildDirectory.dir("docs/MC-doc").get().asFile.absolutePath,
+		)
+	}
 }
 
 // configure the maven publication
