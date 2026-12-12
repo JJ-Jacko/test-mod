@@ -26,6 +26,7 @@ public class TMCreativeModeTabs {
             output.accept(TMItems.CORN);
             output.accept(TMItems.CORN_SEEDS);
             output.accept(TMItems.POISONOUS_APPLE);
+            output.accept(TMItems.HOT_TATER);
             output.accept(TMItems.STRAWBERRY);
             output.accept(TMItems.STRAWBERRY_SEEDS);
             output.accept(TMItems.ICE_ETHERROT);

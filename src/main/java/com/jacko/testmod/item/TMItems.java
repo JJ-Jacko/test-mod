@@ -36,6 +36,10 @@ public class TMItems {
         TMItemIds.POISONOUS_APPLE,
         new Item.Properties().food(TMFoods.POISONOUS_APPLE, TMConsumables.POISONOUS_APPLE)
     );
+    public static final Item HOT_TATER = registerItem(
+        TMItemIds.HOT_TATER,
+        new Item.Properties()
+    );
     public static final Item QUARK_GLUON_PLASMA = registerItem(TMItemIds.QUARK_GLUON_PLASMA);
     public static final Item SUSPICIOUS_SUBSTANCE = registerItem(TMItemIds.SUSPICIOUS_SUBSTANCE);
     public static final Item ICE_ETHER = registerItem(TMItemIds.ICE_ETHER);
