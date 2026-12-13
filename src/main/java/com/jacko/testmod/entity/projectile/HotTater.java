@@ -4,8 +4,11 @@ import com.jacko.testmod.entity.TMEntities;
 import com.jacko.testmod.item.TMItems;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -78,12 +81,29 @@ public class HotTater extends ThrowableItemProjectile {
     @Override
     protected void onHitEntity(EntityHitResult hitResult) {
         super.onHitEntity(hitResult);
+        Level level = level();
         
-        if (level().isClientSide()) {
+        if (!(level instanceof ServerLevel serverLevel)) {
             return;
         }
 
-        hitResult.getEntity().igniteForSeconds(5);
+        Entity entity = hitResult.getEntity();
+
+        // Explode Creeper immediately when hit.
+        if (entity instanceof Creeper creeper) {
+            serverLevel.explode(
+                creeper,
+                creeper.getX(),
+                creeper.getY(),
+                creeper.getZ(),
+                creeper.isPowered() ? 6.0F : 3.0F,
+                Level.ExplosionInteraction.MOB
+            );
+            creeper.discard();
+            return;
+        }
+
+        entity.igniteForSeconds(5);
     }
 
     @Override
