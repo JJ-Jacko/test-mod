@@ -11,6 +11,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseFireBlock;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -50,14 +51,28 @@ public class HotTater extends ThrowableItemProjectile {
             return;
         }
 
-        BlockPos pos = hitResult.getBlockPos().relative(hitResult.getDirection());
+        BlockPos posHit = hitResult.getBlockPos();
 
-        if (!level.isEmptyBlock(pos)) {
+        // Explode TNT immediately when hit.
+        if (level.getBlockState(posHit).is(Blocks.TNT)) {
+            level.removeBlock(posHit, false);
+            level.explode(
+                this,
+                posHit.getX() + 0.5,
+                posHit.getY() + 0.5,
+                posHit.getZ() + 0.5,
+                4.0F,
+                Level.ExplosionInteraction.TNT
+            );
             return;
         }
 
-        level.setBlockAndUpdate(pos, BaseFireBlock.getState((level), pos));
+        BlockPos posHitRelative = posHit.relative(hitResult.getDirection());
 
+        // Set fire if the adjacent block is empty.
+        if (level.isEmptyBlock(posHitRelative)) {
+            level.setBlockAndUpdate(posHitRelative, BaseFireBlock.getState((level), posHitRelative));
+        }
     }
 
     @Override
