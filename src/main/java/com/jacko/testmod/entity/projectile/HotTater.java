@@ -10,6 +10,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
+import net.minecraft.world.entity.vehicle.minecart.MinecartTNT;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -100,6 +101,20 @@ public class HotTater extends ThrowableItemProjectile {
                 Level.ExplosionInteraction.MOB
             );
             creeper.discard();
+            return;
+        }
+
+        // Explode minecart with TNT immediately when hit.
+        if (entity instanceof MinecartTNT minecartTNT) {
+            serverLevel.explode(
+                minecartTNT,
+                minecartTNT.getX(),
+                minecartTNT.getY(),
+                minecartTNT.getZ(),
+                4.0F,
+                Level.ExplosionInteraction.MOB
+            );
+            minecartTNT.discard();
             return;
         }
 
