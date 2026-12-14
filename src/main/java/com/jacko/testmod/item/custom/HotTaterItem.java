@@ -1,11 +1,11 @@
 package com.jacko.testmod.item.custom;
 
 import com.jacko.testmod.entity.projectile.HotTater;
+import com.jacko.testmod.sound.TMSounds;
 
 import net.minecraft.core.Direction;
 import net.minecraft.core.Position;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
@@ -30,7 +30,7 @@ public class HotTaterItem extends Item implements ProjectileItem {
             player.getX(),
             player.getY(),
             player.getZ(),
-            SoundEvents.SNOWBALL_THROW,
+            TMSounds.HOT_TATER_THROW,
             SoundSource.NEUTRAL,
             0.5F,
             0.4F / (level.getRandom().nextFloat() * 0.4F + 0.8F)

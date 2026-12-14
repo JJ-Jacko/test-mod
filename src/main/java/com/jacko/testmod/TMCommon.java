@@ -13,6 +13,7 @@ import com.jacko.testmod.block.TMBlocks;
 import com.jacko.testmod.entity.TMEntities;
 import com.jacko.testmod.item.TMItems;
 import com.jacko.testmod.item.alchemy.TMPotions;
+import com.jacko.testmod.sound.TMSounds;
 import com.jacko.testmod.util.TMArmorEffects;
 
 public class TMCommon implements ModInitializer {
@@ -30,6 +31,7 @@ public class TMCommon implements ModInitializer {
 		TMComponents.init();
 		TMArmorEffects.init();
 		TMEntities.init();
+		TMSounds.init();
 		ItemComponentTooltipProviderRegistry.addAfter(DataComponents.DAMAGE, TMComponents.COUNT_CLICK);
 		registerFlammableBlocks();
 	}

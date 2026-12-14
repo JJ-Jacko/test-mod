@@ -6,6 +6,7 @@ import com.jacko.testmod.block.TMBlocks;
 import com.jacko.testmod.entity.TMEntities;
 import com.jacko.testmod.item.TMItems;
 import com.jacko.testmod.item.component.ComponentWithTooltip;
+import com.jacko.testmod.sound.TMSounds;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
@@ -68,6 +69,9 @@ public class TMLangENProvider extends FabricLanguageProvider {
         // Entity
         builder.add(TMEntities.MINI_GOLEM, "Mini Golem");
         builder.add(TMEntities.GOLD_GOLEM, "Gold Golem");
+
+        // Sound
+        builder.add(TMSounds.HOT_TATER_THROW, "Hot Tater flies");
 
         builder.add("item.minecraft.potion.effect.tater", "Potion of Tater");
         builder.add("item.minecraft.splash_potion.effect.tater", "Splash Potion of Tater");

@@ -1,0 +1,8 @@
+{
+    "entity.hot_tater.throw": {
+        "sounds": [
+            "random/bow"
+        ],
+        "subtitle": "subtitles.test-mod.entity.hot_tater.throw"
+    }
+}
