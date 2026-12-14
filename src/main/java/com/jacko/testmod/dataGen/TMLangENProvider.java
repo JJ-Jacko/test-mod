@@ -69,6 +69,7 @@ public class TMLangENProvider extends FabricLanguageProvider {
         // Entity
         builder.add(TMEntities.MINI_GOLEM, "Mini Golem");
         builder.add(TMEntities.GOLD_GOLEM, "Gold Golem");
+        builder.add(TMEntities.HOT_TATER, "Hot Tater");
 
         // Sound
         builder.add(TMSounds.HOT_TATER_THROW, "Hot Tater flies");
