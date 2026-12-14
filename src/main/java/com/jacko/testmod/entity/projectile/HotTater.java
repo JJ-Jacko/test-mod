@@ -4,15 +4,20 @@ import com.jacko.testmod.entity.TMEntities;
 import com.jacko.testmod.item.TMItems;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ItemParticleOption;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.EntityEvent.Value;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
 import net.minecraft.world.entity.vehicle.minecart.MinecartTNT;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.Blocks;
@@ -44,6 +49,22 @@ public class HotTater extends ThrowableItemProjectile {
     @Override
     protected Item getDefaultItem() {
         return TMItems.HOT_TATER;
+    }
+
+    private ParticleOptions getParticle() {
+        ItemStack item = this.getItem();
+        return item.isEmpty() ? ParticleTypes.ITEM_SNOWBALL : new ItemParticleOption(ParticleTypes.ITEM, ItemStackTemplate.fromNonEmptyStack(item));
+    }
+
+    @Override
+    public void handleEntityEvent(@Value byte id) {
+        if (id == 3) {
+            ParticleOptions particle = this.getParticle();
+
+            for (int i = 0; i < 8; i++) {
+                this.level().addParticle(particle, this.getX(), this.getY(), this.getZ(), 0.0, 0.0, 0.0);
+            }
+        }
     }
 
     @Override
@@ -126,6 +147,7 @@ public class HotTater extends ThrowableItemProjectile {
         super.onHit(hitResult);
         
         if (!level().isClientSide()) {
+            this.level().broadcastEntityEvent(this, (byte)3);
             this.discard();
         }
     }
